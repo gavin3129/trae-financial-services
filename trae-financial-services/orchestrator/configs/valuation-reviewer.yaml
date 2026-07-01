@@ -1,0 +1,67 @@
+name: valuation-reviewer
+description: 估值报告审阅与发布编排 Agent，负责读取估值工作底稿、执行估值模型运行并发布最终估值报告。
+
+steering_events:
+  - 估值项目进入审阅阶段
+  - 估值假设发生重大变更
+  - 客户要求出具正式估值报告
+  - 估值委员会要求复核模型
+  - PortCo 季度估值更新及 LP 报告编制
+
+workflow:
+  - step: 1
+    subagent: package-reader
+    skill: xlsx
+    description: 读取估值工作底稿、模型文件及支持性文档
+    dependencies: []
+
+  - step: 2
+    subagent: valuation-runner
+    skill: xlsx
+    description: 运行估值模型，计算企业价值、股权价值及敏感性分析
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: publisher
+    skill: docx
+    description: 整合审阅结果与估值输出，生成并发布正式估值报告
+    dependencies:
+      - step: 1
+      - step: 2
+
+subagents:
+  - name: package-reader
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/valuation-reviewer/package-reader.json
+
+  - name: valuation-runner
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/valuation-reviewer/valuation-runner.json
+
+  - name: publisher
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/valuation-reviewer/publisher.json
+
+handoff_targets:
+  - pitch-agent
+  - model-builder
+  - meeting-prep-agent

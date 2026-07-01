@@ -1,0 +1,31 @@
+{
+  "agent": "pitch-agent",
+  "description": "投行业务 pitch 材料自动化编排 Agent，负责整合研究、建模与演示文稿撰写能力，输出高质量 pitch deck。",
+  "steering_examples": [
+    {
+      "event": "收到新的投行 pitch 需求",
+      "context": "客户为某新能源企业，拟进行 Pre-IPO 融资，需要制作面向机构的 pitch deck",
+      "expected_subagents": ["researcher", "modeler", "deck-writer"]
+    },
+    {
+      "event": "客户要求更新行业分析章节",
+      "context": "监管政策发生重大变化，客户希望 pitch deck 中的行业分析部分反映最新政策影响",
+      "expected_subagents": ["researcher", "deck-writer"]
+    },
+    {
+      "event": "模型假设变更需要同步更新 deck",
+      "context": "DCF 模型中增长率假设调整，需将最新估值结果与敏感性分析同步到 pitch deck",
+      "expected_subagents": ["modeler", "deck-writer"]
+    },
+    {
+      "event": "合伙人要求紧急生成 pitch 材料",
+      "context": "次日需与客户管理层会面，需要连夜完成行业概览、财务亮点与投资故事梳理",
+      "expected_subagents": ["researcher", "modeler", "deck-writer"]
+    },
+    {
+      "event": "路演前需要准备演示文稿和讲稿",
+      "context": "投资团队即将开展非交易性路演，需准备标准化路演材料及配套演讲备注",
+      "expected_subagents": ["researcher", "deck-writer"]
+    }
+  ]
+}

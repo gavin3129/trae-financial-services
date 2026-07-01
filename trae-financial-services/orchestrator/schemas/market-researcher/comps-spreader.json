@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "peer_group": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "metrics": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object"
+      }
+    },
+    "output_file": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

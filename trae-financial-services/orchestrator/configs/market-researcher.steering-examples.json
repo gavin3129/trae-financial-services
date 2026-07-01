@@ -1,0 +1,31 @@
+{
+  "agent": "market-researcher",
+  "description": "市场研究与可比公司分析编排 Agent，负责读取行业数据、执行可比公司估值分析并撰写研究笔记。",
+  "steering_examples": [
+    {
+      "event": "启动新行业深度研究项目",
+      "context": "基金计划布局半导体设备赛道，需要从零搭建行业框架、竞争格局与产业链分析",
+      "expected_subagents": ["sector-reader", "comps-spreader", "note-writer"]
+    },
+    {
+      "event": "可比公司估值需要更新",
+      "context": "港股科技股板块大幅波动，需更新 comps 表中的交易倍数与财务指标",
+      "expected_subagents": ["comps-spreader", "note-writer"]
+    },
+    {
+      "event": "行业政策发生重大变化",
+      "context": "监管部门出台新的数据安全管理办法，需评估对覆盖板块的合规成本与竞争格局影响",
+      "expected_subagents": ["sector-reader", "note-writer"]
+    },
+    {
+      "event": "投资委员会要求补充市场分析",
+      "context": "投委会对某项目提出质疑，需要补充下游需求测算、市场份额与进入壁垒分析",
+      "expected_subagents": ["sector-reader", "comps-spreader"]
+    },
+    {
+      "event": "撰写行业入门报告 primer",
+      "context": "新入职分析师需要快速了解光伏产业链，需产出包含商业模式、核心指标与跟踪框架的入门报告",
+      "expected_subagents": ["sector-reader", "note-writer"]
+    }
+  ]
+}

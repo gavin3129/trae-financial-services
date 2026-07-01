@@ -1,0 +1,60 @@
+{
+  "model": "kimi-k2.7-code",
+  "model_version": "20260612",
+  "tasks": {
+    "task_a_earnings": {
+      "date": "2026-06-30",
+      "duration_seconds": 150,
+      "duration_display": "2m30s",
+      "scores": {
+        "数据准确性": 5,
+        "分析深度": 4,
+        "结论可执行性": 4,
+        "工程化产出": 4,
+        "响应速度": 4,
+        "自我诚实度": 4
+      },
+      "total_score": 25,
+      "notes": "2m30s完成，数据准确完整，对利润拆解详细(毛利率/税金/现金流)，有明确投资评级和风险提示"
+    },
+    "task_b_comps": {
+      "date": "2026-06-30",
+      "duration_seconds": 443,
+      "duration_display": "7m23s",
+      "scores": {
+        "数据准确性": 5,
+        "分析深度": 4,
+        "结论可执行性": 4,
+        "工程化产出": 4,
+        "响应速度": 4,
+        "自我诚实度": 4
+      },
+      "total_score": 25,
+      "notes": "7m23s完成5家公司对比，三梯队分层清晰，含估值/盈利/成长三维度表格，排序有明确风险等级"
+    },
+    "task_c_dcf": {
+      "date": "2026-06-30",
+      "duration_seconds": 707,
+      "duration_display": "11m47s",
+      "scores": {
+        "数据准确性": 5,
+        "分析深度": 4,
+        "结论可执行性": 4,
+        "工程化产出": 4,
+        "响应速度": 4,
+        "自我诚实度": 5
+      },
+      "total_score": 26,
+      "notes": "11m47s完成完整DCF，含5年预测/敏感性分析/三情景/风险提示。代码模型输出的表格结构规范，逻辑清晰"
+    }
+  },
+  "total_avg": 25.33,
+  "evaluator": "用户实测+AI辅助评分",
+  "mcp_servers": ["tushare"],
+  "key_findings": {
+    "speed": "总耗时21m40s，介于GLM-5.2(18m07s)和Doubao(29m35s)之间",
+    "data_accuracy": "所有财务数据100%来自Tushare实时查询",
+    "strength": "表格结构规范，逻辑链条清晰，风险提示完整，工程化表达能力强",
+    "weakness": "缺少Excel/PPT等可交付文件，部分同比数据为推算"
+  }
+}

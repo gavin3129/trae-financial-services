@@ -1,0 +1,31 @@
+{
+  "agent": "kyc-screener",
+  "description": "KYC（了解你的客户）合规筛查编排 Agent，负责读取客户文件、执行规则引擎筛查并升级异常事项，确保合规风险可控。",
+  "steering_examples": [
+    {
+      "event": "新客户准入需要执行 KYC 筛查",
+      "context": "某企业客户申请开设托管账户，需完成身份核验、股权穿透与制裁名单筛查",
+      "expected_subagents": ["doc-reader", "rules-engine", "escalator"]
+    },
+    {
+      "event": "存量客户定期复审任务启动",
+      "context": "年度客户风险评级复审开始，需对高风险客户更新负面新闻、交易监测与尽职调查资料",
+      "expected_subagents": ["doc-reader", "rules-engine"]
+    },
+    {
+      "event": "监管名单更新需要重新筛查",
+      "context": "OFAC 与联合国制裁名单更新，需对全量客户执行批量回溯筛查并标记命中案例",
+      "expected_subagents": ["rules-engine", "escalator"]
+    },
+    {
+      "event": "发现高风险信号需要升级处理",
+      "context": "交易监测发现某客户存在疑似分拆汇款行为，需生成可疑交易报告并推送合规团队",
+      "expected_subagents": ["rules-engine", "escalator"]
+    },
+    {
+      "event": "机构客户开户尽调及受益所有人识别",
+      "context": "某离岸基金申请开户，需穿透至最终受益所有人并完成 FATF 标准的强化尽调",
+      "expected_subagents": ["doc-reader", "rules-engine", "escalator"]
+    }
+  ]
+}

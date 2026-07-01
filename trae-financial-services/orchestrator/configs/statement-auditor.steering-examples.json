@@ -1,0 +1,31 @@
+{
+  "agent": "statement-auditor",
+  "description": "财务报表审计与异常标记编排 Agent，负责读取财务报表、执行对账分析并标记异常项目，支持审计底稿生成。",
+  "steering_examples": [
+    {
+      "event": "年度审计程序启动",
+      "context": "外部审计师进场，需对资产负债表、利润表及现金流量表执行全面审阅程序",
+      "expected_subagents": ["statement-reader", "reconciler", "flagger"]
+    },
+    {
+      "event": "财务报表出具前执行审阅",
+      "context": "季报对外披露前，需执行表间勾稽、同比环比波动分析与重大错报风险评估",
+      "expected_subagents": ["statement-reader", "reconciler"]
+    },
+    {
+      "event": "发现重大错报风险需要深入调查",
+      "context": "收入确认政策变更导致毛利率异常波动，需追溯至合同条款与验收单据",
+      "expected_subagents": ["statement-reader", "flagger"]
+    },
+    {
+      "event": "审计委员会要求异常事项报告",
+      "context": "审委会关注关联交易披露完整性，需生成专项异常事项备忘录",
+      "expected_subagents": ["reconciler", "flagger"]
+    },
+    {
+      "event": "基金 NAV 核对与投资者报告审阅",
+      "context": "月末需核对基金净资产估值、投资者份额与财务报表一致性，并出具投资者报告",
+      "expected_subagents": ["statement-reader", "reconciler", "flagger"]
+    }
+  ]
+}

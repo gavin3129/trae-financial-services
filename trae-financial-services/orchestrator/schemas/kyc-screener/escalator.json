@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "escalation_required": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "assigned_team": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "case_id": {
+      "type": "string",
+      "maxLength": 50
+    }
+  }
+}

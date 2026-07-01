@@ -1,0 +1,31 @@
+{
+  "agent": "month-end-closer",
+  "description": "月末关账流程编排 Agent，负责读取分类账、执行滚调分析并完成关账过账，确保月度财务报告及时准确。",
+  "steering_examples": [
+    {
+      "event": "月末关账流程启动",
+      "context": "9 月 30 日，需按照关账 checklist 完成折旧摊销计提、收入确认检查与费用预提",
+      "expected_subagents": ["ledger-reader", "rollforward", "poster"]
+    },
+    {
+      "event": "滚调分析发现前期差错",
+      "context": "固定资产滚调时发现上月折旧少计，需编制追溯调整分录并更新期初余额",
+      "expected_subagents": ["ledger-reader", "rollforward", "poster"]
+    },
+    {
+      "event": "会计期间切换需要执行关账",
+      "context": "Q3 结束，需关闭 9 月期间、打开 10 月期间，并完成季度合并调整",
+      "expected_subagents": ["rollforward", "poster"]
+    },
+    {
+      "event": "管理层要求提前出具月报",
+      "context": "CEO 要求提前 3 天看到管理月报，需压缩关账周期并优先完成关键科目结账",
+      "expected_subagents": ["ledger-reader", "poster"]
+    },
+    {
+      "event": "年末关账及审计准备",
+      "context": "12 月关账涉及全年汇算清缴、减值测试与审计样本准备，需执行完整年末程序",
+      "expected_subagents": ["ledger-reader", "rollforward", "poster"]
+    }
+  ]
+}

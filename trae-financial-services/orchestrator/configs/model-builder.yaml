@@ -1,0 +1,66 @@
+name: model-builder
+description: 财务模型构建与维护编排 Agent，负责从数据源拉取数据、构建模型并执行审计校验，确保模型准确性与一致性。
+
+steering_events:
+  - 新建财务模型任务启动
+  - 数据源更新需要重新拉取
+  - 季度末模型审计检查
+  - 发现模型公式错误需要修复
+  - 客户要求搭建 LBO 并购模型
+
+workflow:
+  - step: 1
+    subagent: data-puller
+    skill: xlsx
+    description: 从内部数据库及外部 API 拉取最新财务与运营数据
+    dependencies: []
+
+  - step: 2
+    subagent: builder
+    skill: xlsx
+    description: 基于拉取的数据构建或更新财务模型工作簿
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: auditor
+    skill: research-guide
+    description: 对构建完成的模型执行公式审计、交叉校验与合理性检查
+    dependencies:
+      - step: 2
+
+subagents:
+  - name: data-puller
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/model-builder/data-puller.json
+
+  - name: builder
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/model-builder/builder.json
+
+  - name: auditor
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/model-builder/auditor.json
+
+handoff_targets:
+  - earnings-reviewer
+  - valuation-reviewer
+  - month-end-closer

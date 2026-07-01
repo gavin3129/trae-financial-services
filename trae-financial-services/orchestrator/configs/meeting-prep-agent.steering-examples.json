@@ -1,0 +1,31 @@
+{
+  "agent": "meeting-prep-agent",
+  "description": "会议准备材料自动化编排 Agent，负责读取客户画像、搜集最新新闻动态并撰写会议资料包。",
+  "steering_examples": [
+    {
+      "event": "重要客户会议前准备资料",
+      "context": "明日拜访某大型公募基金客户，需准备客户持仓回顾、市场观点与定制化产品方案",
+      "expected_subagents": ["profiler", "news-reader", "pack-writer"]
+    },
+    {
+      "event": "客户公司发布重大新闻",
+      "context": "客户公司公告 CEO 变动与战略重组，需紧急更新客户画像并评估对关系的影响",
+      "expected_subagents": ["news-reader", "profiler"]
+    },
+    {
+      "event": "管理层要求更新客户背景资料",
+      "context": "销售总监要求更新重点客户档案，补充最新交易记录、决策链与关系温度评估",
+      "expected_subagents": ["profiler", "pack-writer"]
+    },
+    {
+      "event": "投前/投后会议材料制作",
+      "context": "拟向 LP 汇报某基金投后进展，需准备业绩回顾、关键里程碑与下一步计划",
+      "expected_subagents": ["profiler", "pack-writer"]
+    },
+    {
+      "event": "董事会汇报材料准备",
+      "context": "季度董事会召开在即，需汇总经营数据、重大事项与决议草案供董事审阅",
+      "expected_subagents": ["profiler", "news-reader", "pack-writer"]
+    }
+  ]
+}

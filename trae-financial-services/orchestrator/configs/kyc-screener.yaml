@@ -1,0 +1,66 @@
+name: kyc-screener
+description: KYC（了解你的客户）合规筛查编排 Agent，负责读取客户文件、执行规则引擎筛查并升级异常事项，确保合规风险可控。
+
+steering_events:
+  - 新客户准入需要执行 KYC 筛查
+  - 存量客户定期复审任务启动
+  - 监管名单更新需要重新筛查
+  - 发现高风险信号需要升级处理
+  - 机构客户开户尽调及受益所有人识别
+
+workflow:
+  - step: 1
+    subagent: doc-reader
+    skill: research-guide
+    description: 读取客户身份证明、营业执照、股权结构及交易文件
+    dependencies: []
+
+  - step: 2
+    subagent: rules-engine
+    skill: research-guide
+    description: 执行反洗钱、制裁名单、负面新闻及风险评分规则筛查
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: escalator
+    skill: docx
+    description: 对筛查出的高风险或异常事项生成升级报告并推送至合规团队
+    dependencies:
+      - step: 1
+      - step: 2
+
+subagents:
+  - name: doc-reader
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/kyc-screener/doc-reader.json
+
+  - name: rules-engine
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/kyc-screener/rules-engine.json
+
+  - name: escalator
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/kyc-screener/escalator.json
+
+handoff_targets:
+  - meeting-prep-agent
+  - statement-auditor

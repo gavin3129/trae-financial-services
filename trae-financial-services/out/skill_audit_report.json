@@ -1,0 +1,908 @@
+{
+  "stats": {
+    "total": 57,
+    "usable": 57,
+    "skeleton": 0,
+    "orphan": 0,
+    "by_category": {
+      "equity-research": {
+        "total": 9,
+        "usable": 9,
+        "skeleton": 0,
+        "orphan": 0
+      },
+      "financial-analysis": {
+        "total": 13,
+        "usable": 13,
+        "skeleton": 0,
+        "orphan": 0
+      },
+      "fund-admin": {
+        "total": 7,
+        "usable": 7,
+        "skeleton": 0,
+        "orphan": 0
+      },
+      "investment-banking": {
+        "total": 9,
+        "usable": 9,
+        "skeleton": 0,
+        "orphan": 0
+      },
+      "operations": {
+        "total": 2,
+        "usable": 2,
+        "skeleton": 0,
+        "orphan": 0
+      },
+      "skills": {
+        "total": 1,
+        "usable": 1,
+        "skeleton": 0,
+        "orphan": 0
+      },
+      "private-equity": {
+        "total": 10,
+        "usable": 10,
+        "skeleton": 0,
+        "orphan": 0
+      },
+      "wealth-management": {
+        "total": 6,
+        "usable": 6,
+        "skeleton": 0,
+        "orphan": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "catalyst-calendar",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 1227,
+      "line_count": 105,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/market-researcher.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "earnings-analysis",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 1519,
+      "line_count": 129,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/earnings-reviewer.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "earnings-preview",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 1164,
+      "line_count": 108,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/earnings-reviewer.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "idea-generation",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 1919,
+      "line_count": 156,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/market-researcher.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "initiating-coverage",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 2006,
+      "line_count": 129,
+      "skeleton_score": 0,
+      "sections_missing": [
+        "examples"
+      ],
+      "referenced_by": [
+        "agents/market-researcher.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "model-update",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 986,
+      "line_count": 100,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/earnings-reviewer.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "morning-note",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 1442,
+      "line_count": 115,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/earnings-reviewer.md",
+        "agents/meeting-prep-agent.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "sector-overview",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 1612,
+      "line_count": 134,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/market-researcher.md",
+        "agents/meeting-prep-agent.md",
+        "agents/pitch-agent.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "thesis-tracker",
+      "category": "equity-research",
+      "status": "usable",
+      "word_count": 923,
+      "line_count": 70,
+      "skeleton_score": 0,
+      "sections_missing": [
+        "examples"
+      ],
+      "referenced_by": [
+        "agents/earnings-reviewer.md",
+        "agents/market-researcher.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "3-statement-model",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 3865,
+      "line_count": 228,
+      "skeleton_score": 0,
+      "sections_missing": [
+        "usage_context"
+      ],
+      "referenced_by": [
+        "agents/model-builder.md",
+        "agents/pitch-agent.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "audit-xls",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 2802,
+      "line_count": 176,
+      "skeleton_score": 0,
+      "sections_missing": [
+        "usage_context"
+      ],
+      "referenced_by": [
+        "agents/earnings-reviewer.md",
+        "agents/gl-reconciler.md",
+        "agents/model-builder.md",
+        "agents/month-end-closer.md",
+        "agents/pitch-agent.md",
+        "agents/statement-auditor.md",
+        "agents/valuation-reviewer.md",
+        "skills/model-update/SKILL.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/model-update/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "clean-data-xls",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 1088,
+      "line_count": 75,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/gl-reconciler.md",
+        "agents/statement-auditor.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "competitive-analysis",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 1461,
+      "line_count": 124,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/market-researcher.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "comps-analysis",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 3393,
+      "line_count": 229,
+      "skeleton_score": 0,
+      "sections_missing": [
+        "workflow"
+      ],
+      "referenced_by": [
+        "agents/market-researcher.md",
+        "agents/model-builder.md",
+        "agents/pitch-agent.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "dcf-model",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 4488,
+      "line_count": 317,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/model-builder.md",
+        "agents/pitch-agent.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "deck-refresh",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 1372,
+      "line_count": 79,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "ib-check-deck",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 1363,
+      "line_count": 108,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "lbo-model",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 1652,
+      "line_count": 131,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/model-builder.md",
+        "agents/pitch-agent.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "ppt-template-creator",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 2027,
+      "line_count": 80,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/meeting-prep-agent.md",
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "pptx-author",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 2100,
+      "line_count": 137,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/market-researcher.md",
+        "agents/meeting-prep-agent.md",
+        "skills/pitch-deck/SKILL.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/pitch-deck/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "skill-creator",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 1988,
+      "line_count": 79,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/model-builder.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "xlsx-author",
+      "category": "financial-analysis",
+      "status": "usable",
+      "word_count": 2171,
+      "line_count": 124,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/gl-reconciler.md",
+        "agents/kyc-screener.md",
+        "agents/model-builder.md",
+        "agents/month-end-closer.md",
+        "agents/statement-auditor.md",
+        "agents/valuation-reviewer.md",
+        "skills/dcf-model/SKILL.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/dcf-model/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "accrual-schedule",
+      "category": "fund-admin",
+      "status": "usable",
+      "word_count": 1138,
+      "line_count": 118,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/month-end-closer.md",
+        "skills/month-end-close/SKILL.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/month-end-close/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "break-trace",
+      "category": "fund-admin",
+      "status": "usable",
+      "word_count": 1079,
+      "line_count": 105,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/gl-reconciler.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "gl-recon",
+      "category": "fund-admin",
+      "status": "usable",
+      "word_count": 1515,
+      "line_count": 109,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/gl-reconciler.md",
+        "skills/month-end-close/SKILL.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/month-end-close/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "month-end-close",
+      "category": "fund-admin",
+      "status": "usable",
+      "word_count": 1845,
+      "line_count": 153,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/month-end-closer.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "nav-tieout",
+      "category": "fund-admin",
+      "status": "usable",
+      "word_count": 1283,
+      "line_count": 99,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/statement-auditor.md",
+        "agents/valuation-reviewer.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "roll-forward",
+      "category": "fund-admin",
+      "status": "usable",
+      "word_count": 1211,
+      "line_count": 139,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/month-end-closer.md",
+        "skills/month-end-close/SKILL.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/month-end-close/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "variance-commentary",
+      "category": "fund-admin",
+      "status": "usable",
+      "word_count": 1218,
+      "line_count": 96,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/month-end-closer.md",
+        "skills/month-end-close/SKILL.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/month-end-close/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "buyer-list",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 1544,
+      "line_count": 104,
+      "skeleton_score": 0,
+      "sections_missing": [
+        "examples"
+      ],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "cim-builder",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 1705,
+      "line_count": 133,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "datapack-builder",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 1091,
+      "line_count": 86,
+      "skeleton_score": 0,
+      "sections_missing": [
+        "examples"
+      ],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "deal-tracker",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 1373,
+      "line_count": 92,
+      "skeleton_score": 0,
+      "sections_missing": [
+        "examples"
+      ],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "merger-model",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 2185,
+      "line_count": 153,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/model-builder.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "pitch-deck",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 1648,
+      "line_count": 149,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md",
+        "skills/ppt-template-creator/SKILL.md",
+        "skills/orchestrator/SKILL.md",
+        "skills/ppt-template-creator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "process-letter",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 1597,
+      "line_count": 110,
+      "skeleton_score": 10,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": [
+        "行64: - 公司信头占位符"
+      ]
+    },
+    {
+      "name": "strip-profile",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 1425,
+      "line_count": 102,
+      "skeleton_score": 10,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": [
+        "行66: - 无占位符文本 — 全部使用实际数据"
+      ]
+    },
+    {
+      "name": "teaser",
+      "category": "investment-banking",
+      "status": "usable",
+      "word_count": 1630,
+      "line_count": 122,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "skills/deal-tracker/SKILL.md",
+        "skills/deal-tracker/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "kyc-doc-parse",
+      "category": "operations",
+      "status": "usable",
+      "word_count": 1320,
+      "line_count": 66,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "kyc-rules",
+      "category": "operations",
+      "status": "usable",
+      "word_count": 1537,
+      "line_count": 71,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "orchestrator",
+      "category": "skills",
+      "status": "usable",
+      "word_count": 5096,
+      "line_count": 172,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [],
+      "skeleton_lines": []
+    },
+    {
+      "name": "ai-readiness",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 2872,
+      "line_count": 110,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "dd-checklist",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 2250,
+      "line_count": 97,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/kyc-screener.md",
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "dd-meeting-prep",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 2581,
+      "line_count": 123,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/meeting-prep-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "deal-screening",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 2127,
+      "line_count": 81,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "deal-sourcing",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 2350,
+      "line_count": 94,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "ic-memo",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 1625,
+      "line_count": 81,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "portfolio-monitoring",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 2228,
+      "line_count": 75,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "returns-analysis",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 2195,
+      "line_count": 85,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "skills/orchestrator/SKILL.md",
+        "skills/orchestrator/SKILL.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "unit-economics",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 1580,
+      "line_count": 71,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/model-builder.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "value-creation-plan",
+      "category": "private-equity",
+      "status": "usable",
+      "word_count": 2687,
+      "line_count": 101,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/model-builder.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "client-report",
+      "category": "wealth-management",
+      "status": "usable",
+      "word_count": 1396,
+      "line_count": 65,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/kyc-screener.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "client-review",
+      "category": "wealth-management",
+      "status": "usable",
+      "word_count": 1527,
+      "line_count": 65,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/meeting-prep-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "financial-plan",
+      "category": "wealth-management",
+      "status": "usable",
+      "word_count": 1781,
+      "line_count": 70,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/meeting-prep-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "investment-proposal",
+      "category": "wealth-management",
+      "status": "usable",
+      "word_count": 1647,
+      "line_count": 69,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/meeting-prep-agent.md",
+        "agents/pitch-agent.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "portfolio-rebalance",
+      "category": "wealth-management",
+      "status": "usable",
+      "word_count": 1819,
+      "line_count": 69,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/valuation-reviewer.md"
+      ],
+      "skeleton_lines": []
+    },
+    {
+      "name": "tax-loss-harvesting",
+      "category": "wealth-management",
+      "status": "usable",
+      "word_count": 1806,
+      "line_count": 71,
+      "skeleton_score": 0,
+      "sections_missing": [],
+      "referenced_by": [
+        "agents/valuation-reviewer.md"
+      ],
+      "skeleton_lines": []
+    }
+  ]
+}

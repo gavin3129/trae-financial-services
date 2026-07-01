@@ -1,0 +1,67 @@
+name: market-researcher
+description: 市场研究与可比公司分析编排 Agent，负责读取行业数据、执行可比公司估值分析并撰写研究笔记。
+
+steering_events:
+  - 启动新行业深度研究项目
+  - 可比公司估值需要更新
+  - 行业政策发生重大变化
+  - 投资委员会要求补充市场分析
+  - 撰写行业入门报告 primer
+
+workflow:
+  - step: 1
+    subagent: sector-reader
+    skill: research-guide
+    description: 读取行业报告、政策文件及市场数据，梳理行业趋势与竞争格局
+    dependencies: []
+
+  - step: 2
+    subagent: comps-spreader
+    skill: xlsx
+    description: 构建可比公司估值表，计算关键估值倍数与财务指标
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: note-writer
+    skill: docx
+    description: 整合行业分析与估值结果，撰写市场研究笔记
+    dependencies:
+      - step: 1
+      - step: 2
+
+subagents:
+  - name: sector-reader
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/market-researcher/sector-reader.json
+
+  - name: comps-spreader
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/market-researcher/comps-spreader.json
+
+  - name: note-writer
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/market-researcher/note-writer.json
+
+handoff_targets:
+  - pitch-agent
+  - valuation-reviewer
+  - meeting-prep-agent

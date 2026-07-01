@@ -1,0 +1,31 @@
+{
+  "agent": "gl-reconciler",
+  "description": "总账对账与差异解决编排 Agent，负责读取总账数据、识别差异并执行对账调整，确保账实相符。",
+  "steering_examples": [
+    {
+      "event": "月末总账对账任务启动",
+      "context": "9 月关账在即，需完成银行、应收应付及存货子账与总账的全面对账",
+      "expected_subagents": ["reader", "critic", "resolver"]
+    },
+    {
+      "event": "发现科目余额异常差异",
+      "context": "银行存款科目账面余额与对账单存在 200 万元差异，需定位原因并编制调节表",
+      "expected_subagents": ["reader", "critic", "resolver"]
+    },
+    {
+      "event": "银行对账单与账面记录不符",
+      "context": "月底集中收付款导致未达账项激增，需逐笔匹配并识别异常交易",
+      "expected_subagents": ["reader", "critic"]
+    },
+    {
+      "event": "审计要求提供对账底稿",
+      "context": "年审进场，审计师要求提供所有重大科目的月度对账底稿及差异调整记录",
+      "expected_subagents": ["reader", "resolver"]
+    },
+    {
+      "event": "子公司往来款存在未达账项",
+      "context": "集团内部往来科目月末余额不一致，需核对交易流水并编制合并抵消分录",
+      "expected_subagents": ["reader", "critic", "resolver"]
+    }
+  ]
+}

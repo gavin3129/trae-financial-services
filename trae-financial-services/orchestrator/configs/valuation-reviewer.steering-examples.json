@@ -1,0 +1,31 @@
+{
+  "agent": "valuation-reviewer",
+  "description": "估值报告审阅与发布编排 Agent，负责读取估值工作底稿、执行估值模型运行并发布最终估值报告。",
+  "steering_examples": [
+    {
+      "event": "估值项目进入审阅阶段",
+      "context": "某独角兽企业最新融资轮估值进入投委会审阅，需复核 DCF 与可比公司法结果",
+      "expected_subagents": ["package-reader", "valuation-runner", "publisher"]
+    },
+    {
+      "event": "估值假设发生重大变更",
+      "context": "宏观利率环境变化导致 WACC 假设调整，需重新运行模型并评估对估值的影响",
+      "expected_subagents": ["valuation-runner", "publisher"]
+    },
+    {
+      "event": "客户要求出具正式估值报告",
+      "context": "上市公司并购项目需出具符合审计要求的 Purchase Price Allocation 估值报告",
+      "expected_subagents": ["package-reader", "publisher"]
+    },
+    {
+      "event": "估值委员会要求复核模型",
+      "context": "投后管理团队对某 PortCo 的估值方法论提出质疑，需复核假设并提供敏感性分析",
+      "expected_subagents": ["package-reader", "valuation-runner"]
+    },
+    {
+      "event": "PortCo 季度估值更新及 LP 报告编制",
+      "context": "Q3 结束，需更新投资组合公司估值并生成向 LP 披露的季度估值附注与回报分析",
+      "expected_subagents": ["valuation-runner", "publisher"]
+    }
+  ]
+}

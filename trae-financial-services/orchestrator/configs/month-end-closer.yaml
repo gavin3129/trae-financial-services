@@ -1,0 +1,66 @@
+name: month-end-closer
+description: 月末关账流程编排 Agent，负责读取分类账、执行滚调分析并完成关账过账，确保月度财务报告及时准确。
+
+steering_events:
+  - 月末关账流程启动
+  - 滚调分析发现前期差错
+  - 会计期间切换需要执行关账
+  - 管理层要求提前出具月报
+  - 年末关账及审计准备
+
+workflow:
+  - step: 1
+    subagent: ledger-reader
+    skill: xlsx
+    description: 读取总账、明细账及辅助账簿数据，确认余额完整性
+    dependencies: []
+
+  - step: 2
+    subagent: rollforward
+    skill: xlsx
+    description: 执行科目余额滚调分析，核对期初、本期变动与期末余额
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: poster
+    skill: xlsx
+    description: 执行期末调整分录与关账过账，锁定会计期间
+    dependencies:
+      - step: 1
+      - step: 2
+
+subagents:
+  - name: ledger-reader
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/month-end-closer/ledger-reader.json
+
+  - name: rollforward
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/month-end-closer/rollforward.json
+
+  - name: poster
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/month-end-closer/poster.json
+
+handoff_targets:
+  - gl-reconciler
+  - statement-auditor

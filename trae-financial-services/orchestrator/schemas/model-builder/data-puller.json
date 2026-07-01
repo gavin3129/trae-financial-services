@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ticker": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "historical_prices": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object"
+      }
+    },
+    "financials": {
+      "type": "object"
+    },
+    "metrics": {
+      "type": "object"
+    }
+  }
+}

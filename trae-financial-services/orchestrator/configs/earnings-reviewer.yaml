@@ -1,0 +1,67 @@
+name: earnings-reviewer
+description: 业绩公告审阅与更新编排 Agent，负责读取业绩电话会议纪要、更新财务模型并撰写分析笔记。
+
+steering_events:
+  - 上市公司发布季度业绩公告
+  - 业绩电话会议录音转写完成
+  - 模型需要基于最新业绩数据更新
+  - 分析师要求生成业绩快评
+  - 年报披露后需要全面更新覆盖模型
+
+workflow:
+  - step: 1
+    subagent: transcript-reader
+    skill: research-guide
+    description: 读取并解析业绩电话会议转写文本，提取关键管理层指引与问答要点
+    dependencies: []
+
+  - step: 2
+    subagent: model-updater
+    skill: xlsx
+    description: 根据业绩数据与管理层指引更新财务模型假设与预测
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: note-writer
+    skill: docx
+    description: 撰写结构化业绩分析笔记，包含核心观点、关键数据与投资建议
+    dependencies:
+      - step: 1
+      - step: 2
+
+subagents:
+  - name: transcript-reader
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/earnings-reviewer/transcript-reader.json
+
+  - name: model-updater
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/earnings-reviewer/model-updater.json
+
+  - name: note-writer
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/earnings-reviewer/note-writer.json
+
+handoff_targets:
+  - model-builder
+  - market-researcher
+  - valuation-reviewer

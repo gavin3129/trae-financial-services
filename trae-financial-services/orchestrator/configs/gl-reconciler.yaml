@@ -1,0 +1,66 @@
+name: gl-reconciler
+description: 总账对账与差异解决编排 Agent，负责读取总账数据、识别差异并执行对账调整，确保账实相符。
+
+steering_events:
+  - 月末总账对账任务启动
+  - 发现科目余额异常差异
+  - 银行对账单与账面记录不符
+  - 审计要求提供对账底稿
+  - 子公司往来款存在未达账项
+
+workflow:
+  - step: 1
+    subagent: reader
+    skill: xlsx
+    description: 读取总账、子账及银行对账单等原始数据
+    dependencies: []
+
+  - step: 2
+    subagent: critic
+    skill: research-guide
+    description: 对比各数据源，识别差异项、异常交易与未达账项
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: resolver
+    skill: xlsx
+    description: 对识别出的差异执行调整分录，更新对账底稿并归档
+    dependencies:
+      - step: 1
+      - step: 2
+
+subagents:
+  - name: reader
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/gl-reconciler/reader.json
+
+  - name: critic
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/gl-reconciler/critic.json
+
+  - name: resolver
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/gl-reconciler/resolver.json
+
+handoff_targets:
+  - month-end-closer
+  - statement-auditor

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GLCriticOutput",
+  "type": "object",
+  "required": ["subagent", "skill", "step", "status", "summary"],
+  "properties": {
+    "subagent": { "type": "string" },
+    "skill": { "type": "string" },
+    "step": { "type": "integer" },
+    "status": { "type": "string", "enum": ["ok", "error", "handoff"] },
+    "summary": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "processed_at": { "type": "string", "format": "date-time" },
+        "tools_used": { "type": "array", "items": { "type": "string" } },
+        "mcp_servers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "handoff_to": { "type": "string" },
+    "handoff_reason": { "type": "string" }
+  }
+}

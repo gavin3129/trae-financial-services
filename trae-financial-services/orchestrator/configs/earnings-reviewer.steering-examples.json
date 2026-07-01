@@ -1,0 +1,31 @@
+{
+  "agent": "earnings-reviewer",
+  "description": "业绩公告审阅与更新编排 Agent，负责读取业绩电话会议纪要、更新财务模型并撰写分析笔记。",
+  "steering_examples": [
+    {
+      "event": "上市公司发布季度业绩公告",
+      "context": "覆盖标的刚刚披露 Q3 季报，营收与净利润均超预期，需要快速审阅并更新投资观点",
+      "expected_subagents": ["transcript-reader", "model-updater", "note-writer"]
+    },
+    {
+      "event": "业绩电话会议录音转写完成",
+      "context": "管理层在 QA 环节透露了订单能见度与产能扩张计划，需提取关键指引并纳入模型",
+      "expected_subagents": ["transcript-reader", "model-updater"]
+    },
+    {
+      "event": "模型需要基于最新业绩数据更新",
+      "context": "季报中的核心运营指标与此前预测存在偏差，需修正未来三年收入与利润率假设",
+      "expected_subagents": ["model-updater", "note-writer"]
+    },
+    {
+      "event": "分析师要求生成业绩快评",
+      "context": "开盘后需向销售团队提供一页纸业绩快评，突出 beat/miss 要点与股价影响判断",
+      "expected_subagents": ["transcript-reader", "note-writer"]
+    },
+    {
+      "event": "年报披露后需要全面更新覆盖模型",
+      "context": "年度报告中包含详细的业务分部数据与资本开支计划，需对模型进行结构性更新",
+      "expected_subagents": ["transcript-reader", "model-updater", "note-writer"]
+    }
+  ]
+}

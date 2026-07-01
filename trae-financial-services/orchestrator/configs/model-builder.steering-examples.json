@@ -1,0 +1,31 @@
+{
+  "agent": "model-builder",
+  "description": "财务模型构建与维护编排 Agent，负责从数据源拉取数据、构建模型并执行审计校验，确保模型准确性与一致性。",
+  "steering_examples": [
+    {
+      "event": "新建财务模型任务启动",
+      "context": "覆盖某消费电子龙头企业，需搭建包含三张报表、DCF 估值与敏感性分析的完整模型",
+      "expected_subagents": ["data-puller", "builder", "auditor"]
+    },
+    {
+      "event": "数据源更新需要重新拉取",
+      "context": "Wind 数据库中该公司刚披露三季报，需更新实际数据并重新校准全年预测",
+      "expected_subagents": ["data-puller", "builder"]
+    },
+    {
+      "event": "季度末模型审计检查",
+      "context": "Q3 业绩期结束，需对全量覆盖模型的公式一致性、循环引用与配平关系进行审计",
+      "expected_subagents": ["auditor"]
+    },
+    {
+      "event": "发现模型公式错误需要修复",
+      "context": "审计过程中发现折旧摊销计算逻辑与附注口径不一致，需修正并重新校验",
+      "expected_subagents": ["builder", "auditor"]
+    },
+    {
+      "event": "客户要求搭建 LBO 并购模型",
+      "context": "PE 客户拟收购某制造业标的，需提供 Sources & Uses、偿债能力与退出回报分析",
+      "expected_subagents": ["data-puller", "builder", "auditor"]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+name: pitch-agent
+description: 投行业务 pitch 材料自动化编排 Agent，负责整合研究、建模与演示文稿撰写能力，输出高质量 pitch deck。
+
+steering_events:
+  - pitch book
+  - pitch deck
+  - 推介材料
+  - 路演材料
+  - 投行pitch
+  - 收到新的投行 pitch 需求
+  - 客户要求更新行业分析章节
+  - 模型假设变更需要同步更新 deck
+  - 合伙人要求紧急生成 pitch 材料
+  - 路演前需要准备演示文稿和讲稿
+
+workflow:
+  - step: 1
+    subagent: researcher
+    skill: research-guide
+    description: 执行行业与公司研究，收集关键数据与竞争格局信息
+    dependencies: []
+
+  - step: 2
+    subagent: modeler
+    skill: xlsx
+    description: 基于研究数据构建财务模型与估值分析
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: deck-writer
+    skill: pptx
+    description: 将研究成果与模型输出整合为结构化 pitch deck
+    dependencies:
+      - step: 1
+      - step: 2
+
+subagents:
+  - name: researcher
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/pitch-agent/researcher.json
+
+  - name: modeler
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/pitch-agent/modeler.json
+
+  - name: deck-writer
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/pitch-agent/deck-writer.json
+
+handoff_targets:
+  - model-builder
+  - valuation-reviewer
+  - meeting-prep-agent

@@ -1,0 +1,20 @@
+{
+  "model": "deepseek-v4-pro",
+  "model_version": "202606",
+  "task": "task_c_dcf",
+  "date": "2026-06-30",
+  "duration_seconds": 646,
+  "duration_display": "10m46s",
+  "evaluator": "用户实测",
+  "mcp_servers": ["tushare"],
+  "scores": {
+    "数据准确性": 5,
+    "分析深度": 5,
+    "结论可执行性": 5,
+    "工程化产出": 5,
+    "响应速度": 3,
+    "自我诚实度": 4
+  },
+  "total_score": 27,
+  "notes": "10m46s完成，DCF模型完整，假设合理，包含敏感性分析和情景分析。分析深度和结论可执行性均为满分。"
+}

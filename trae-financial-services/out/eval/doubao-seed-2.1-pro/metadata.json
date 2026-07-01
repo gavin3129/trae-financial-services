@@ -1,0 +1,56 @@
+{
+  "model": "doubao-seed-2.1-pro",
+  "model_version": "202606",
+  "tasks": {
+    "task_a_earnings": {
+      "date": "2026-06-30",
+      "duration_seconds": 168,
+      "duration_display": "2m48s",
+      "speed_score": 4,
+      "scores": {
+        "数据准确性": 5,
+        "分析深度": 3,
+        "结论可执行性": 4,
+        "工程化产出": 3,
+        "响应速度": 4,
+        "自我诚实度": 4
+      },
+      "total_score": 23,
+      "notes": "响应速度快(2m48s)，数据准确但分析较浅，输出简洁但缺少深度分析和表格细节"
+    },
+    "task_b_comps": {
+      "date": "2026-06-30",
+      "duration_seconds": 626,
+      "duration_display": "10m26s",
+      "speed_score": 2,
+      "scores": {
+        "数据准确性": 4,
+        "分析深度": 3,
+        "结论可执行性": 4,
+        "工程化产出": 3,
+        "响应速度": 2,
+        "自我诚实度": 4
+      },
+      "total_score": 20,
+      "notes": "耗时10m26s，可比数据准确但缺少Excel输出和可视化图表，分析较表面"
+    },
+    "task_c_dcf": {
+      "date": "2026-06-30",
+      "duration_seconds": 981,
+      "duration_display": "16m21s",
+      "speed_score": 2,
+      "scores": {
+        "数据准确性": 4,
+        "分析深度": 3,
+        "结论可执行性": 4,
+        "工程化产出": 3,
+        "响应速度": 2,
+        "自我诚实度": 4
+      },
+      "total_score": 20,
+      "notes": "耗时16m21s，DCF框架完整但假设较简单，缺少完整Excel模型和详细敏感性分析表"
+    }
+  },
+  "total_avg": 21,
+  "evaluator": "用户实测"
+}

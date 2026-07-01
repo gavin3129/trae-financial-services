@@ -1,0 +1,66 @@
+name: statement-auditor
+description: 财务报表审计与异常标记编排 Agent，负责读取财务报表、执行对账分析并标记异常项目，支持审计底稿生成。
+
+steering_events:
+  - 年度审计程序启动
+  - 财务报表出具前执行审阅
+  - 发现重大错报风险需要深入调查
+  - 审计委员会要求异常事项报告
+  - 基金 NAV 核对与投资者报告审阅
+
+workflow:
+  - step: 1
+    subagent: statement-reader
+    skill: xlsx
+    description: 读取资产负债表、利润表、现金流量表及附注数据
+    dependencies: []
+
+  - step: 2
+    subagent: reconciler
+    skill: xlsx
+    description: 执行表间勾稽关系对账、同比环比分析及比率分析
+    dependencies:
+      - step: 1
+
+  - step: 3
+    subagent: flagger
+    skill: docx
+    description: 标记异常波动、重大错报风险及需关注事项，生成审计备忘录
+    dependencies:
+      - step: 1
+      - step: 2
+
+subagents:
+  - name: statement-reader
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/statement-auditor/statement-reader.json
+
+  - name: reconciler
+    type: read-only
+    tools:
+      - Read
+      - Grep
+      - Glob
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/statement-auditor/reconciler.json
+
+  - name: flagger
+    type: write-holder
+    tools:
+      - Read
+      - Write
+      - SearchReplace
+    mcp_servers:
+      - tushare
+    output_schema_file: schemas/statement-auditor/flagger.json
+
+handoff_targets:
+  - gl-reconciler
+  - month-end-closer

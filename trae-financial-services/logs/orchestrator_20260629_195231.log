@@ -1,0 +1,18 @@
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 开始加载配置文件，目录: orchestrator\configs
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: earnings-reviewer.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: gl-reconciler.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: kyc-screener.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: market-researcher.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: meeting-prep-agent.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: model-builder.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: month-end-closer.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: pitch-agent.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: statement-auditor.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 读取: valuation-reviewer.yaml
+2026-06-29 19:52:31 | INFO     | orchestrator | [Config] 共加载 10 个 Agent 配置
+2026-06-29 19:52:31 | INFO     | orchestrator | ============================================================
+2026-06-29 19:52:31 | INFO     | orchestrator | [Run] 编排引擎启动 | execution_id=79aad36d
+2026-06-29 19:52:31 | INFO     | orchestrator | [Run] Steering Event: 月末总账对账任务启动
+2026-06-29 19:52:31 | INFO     | orchestrator | ============================================================
+2026-06-29 19:52:31 | INFO     | orchestrator | [Match] 开始匹配事件: 月末总账对账任务启动
+2026-06-29 19:52:31 | INFO     | orchestrator | [Match] 精确命中 Agent: gl-reconciler

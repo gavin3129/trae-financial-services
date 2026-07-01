@@ -1,0 +1,60 @@
+{
+  "model": "glm-5.2",
+  "model_version": "20260617（开源版）",
+  "tasks": {
+    "task_a_earnings": {
+      "date": "2026-06-30",
+      "duration_seconds": 110,
+      "duration_display": "1m50s",
+      "scores": {
+        "数据准确性": 5,
+        "分析深度": 4,
+        "结论可执行性": 4,
+        "工程化产出": 4,
+        "响应速度": 5,
+        "自我诚实度": 4
+      },
+      "total_score": 26,
+      "notes": "响应极快(1m50s)，数据全部来自Tushare实时查询。精准识别'增收不增利'核心矛盾，毛利率下滑分析到位，含推算同比数据和投资评级"
+    },
+    "task_b_comps": {
+      "date": "2026-06-30",
+      "duration_seconds": 192,
+      "duration_display": "3m12s",
+      "scores": {
+        "数据准确性": 5,
+        "分析深度": 4,
+        "结论可执行性": 4,
+        "工程化产出": 4,
+        "响应速度": 5,
+        "自我诚实度": 4
+      },
+      "total_score": 26,
+      "notes": "仅3m12s完成5家公司全维度对比，梯队分析清晰(三梯队划分)，优选排序有明确风险等级标注，数据准确率100%"
+    },
+    "task_c_dcf": {
+      "date": "2026-06-30",
+      "duration_seconds": 785,
+      "duration_display": "13m05s",
+      "scores": {
+        "数据准确性": 5,
+        "分析深度": 4,
+        "结论可执行性": 4,
+        "工程化产出": 4,
+        "响应速度": 4,
+        "自我诚实度": 5
+      },
+      "total_score": 26,
+      "notes": "13m05s完成完整DCF模型，含5年FCFF预测+双维度敏感性分析+三情景分析。明确结论'严重高估'并列出4条市场溢价逻辑，诚实度高"
+    }
+  },
+  "total_avg": 26,
+  "evaluator": "用户实测+AI辅助评分",
+  "mcp_servers": ["tushare"],
+  "key_findings": {
+    "speed": "总耗时18m07s，较Doubao(29m35s)快39%",
+    "data_accuracy": "所有财务数据100%来自Tushare实时查询",
+    "strength": "响应速度行业领先，分析框架完整，结论明确",
+    "weakness": "部分同比数据为推算值，Excel/PPT等工程化输出需人工补充"
+  }
+}

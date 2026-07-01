@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "model_type": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "files_created": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "key_outputs": {
+      "type": "object"
+    }
+  }
+}
