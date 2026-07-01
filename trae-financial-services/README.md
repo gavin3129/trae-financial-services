@@ -1,450 +1,167 @@
 # Trae-Financial-Services
 
-基于 TRAE 平台构建的金融服务 AI 工作流系统，灵感来源于 Anthropic 的 Claude for Financial Services，底层采用国产大模型，数据层对接国内金融数据源。
+> 基于 TRAE 平台的金融服务 AI Agent 工作流系统 — 10 个 Agent / 56 个 Skill / 4 模型实测
 
-> **当前版本**：v0.3.0（2026-07-01）
-> **免责声明**：本项目中所有智能体输出的内容均为草稿，不构成投资、法律、税务或会计建议。所有输出均需经合格专业人员审核后方可使用。
-
----
-
-## 项目简介
-
-Trae-Financial-Services 是一套面向中国金融市场的 AI 驱动工作流系统，旨在将 Anthropic 提出的"Claude for Financial Services"理念适配到国内生态。项目以 TRAE IDE/TRAE Work 为运行平台，通过自定义 Skill、Agent 和 MCP Server，实现从数据获取、财务建模到报告生成的全链路自动化。
-
-**核心能力**：
-- **数据层**：对接 Tushare 等国内金融数据接口，获取 A 股行情、财务数据、宏观指标
-- **分析层**：56 个 TRAE Skill 覆盖财务分析、股票研究、投资银行、基金运营、私募股权、财富管理六大领域
-- **智能体层**：10 个编排型 Agent 实现复杂任务的子代理分解与协同
-- **输出层**：自动生成 Excel 估值模型、PPT 推介材料、Markdown 研究报告等可交付物
+[![Version](https://img.shields.io/badge/version-v0.3.0-blue)]()
+[![License](https://img.shields.io/badge/license-Apache%202.0-green)]()
+[![Models](https://img.shields.io/badge/models-4%20tested-orange)]()
+[![Agents](https://img.shields.io/badge/agents-10%20validated-purple)]()
+[![Skills](https://img.shields.io/badge/skills-56-teal)]()
+[![Platform](https://img.shields.io/badge/platform-TRAE-black)]()
 
 ---
 
-## 完整目录结构
+## 这是什么
+
+一套面向中国金融市场的 AI 驱动工作流系统。灵感来自 Anthropic 的 "Claude for Financial Services"，移植到 TRAE 平台后接入了 Tushare Pro 实时数据，让 10 个 AI Agent 能够自主完成投行 pitch、DCF 建模、财报点评、行业研究、估值复核、月末关账、总账对账、KYC 筛查等真实金融任务。
 
 ```
-trae-financial-services/
-├── .trae/
-│   └── skills/                  # TRAE 技能目录（与 skills/ 保持同步）
-│       ├── equity-research/     # 股票研究技能（9个）
-│       ├── financial-analysis/  # 核心财务分析技能（13个）
-│       ├── fund-admin/          # 基金运营技能（7个）
-│       ├── investment-banking/  # 投资银行技能（9个）
-│       ├── operations/          # 运营合规技能（2个）
-│       ├── orchestrator/        # 编排器技能（1个）
-│       ├── private-equity/      # 私募股权技能（10个）
-│       └── wealth-management/   # 财富管理技能（6个）
-├── agents/                      # TRAE 自定义智能体配置（10个）
-│   ├── earnings-reviewer.md
-│   ├── gl-reconciler.md
-│   ├── kyc-screener.md
-│   ├── market-researcher.md
-│   ├── meeting-prep-agent.md
-│   ├── model-builder.md
-│   ├── month-end-closer.md
-│   ├── pitch-agent.md
-│   ├── statement-auditor.md
-│   └── valuation-reviewer.md
-├── docs/                        # 项目文档
-│   ├── ARCHITECTURE.md          # 系统架构文档
-│   ├── CHANGELOG.md             # 版本变更日志
-│   ├── COMPLETION_PLAN_v2.md    # 补全与验证计划
-│   ├── EVALUATION_WHITEPAPER_v1.md  # 多模型评测白皮书
-│   ├── MODEL_EVALUATION_FRAMEWORK.md # 评测框架设计
-│   ├── mcp-setup.md             # MCP 配置指南
-│   └── USER_GUIDE.md            # 用户使用手册
-├── logs/                        # 编排器执行日志
-├── mcp-servers/                 # 自建 MCP Server
-│   ├── tushare/                 # Tushare 金融数据 MCP（已实现）
-│   │   ├── README.md
-│   │   └── server.py
-│   ├── eastmoney-news/          # 东方财富新闻 MCP（已实现）
-│   │   ├── README.md
-│   │   ├── server.py
-│   │   └── test_server.py
-│   ├── flow-data/               # 龙虎榜与北向资金 MCP（已实现）
-│   │   ├── README.md
-│   │   ├── server.py
-│   │   └── test_server.py
-│   └── global-markets/          # 港股/美股 MCP（已实现）
-│       ├── README.md
-│       ├── server.py
-│       └── test_server.py
-├── orchestrator/                # 子智能体编排层
-│   ├── configs/                 # 10 个 Agent 的编排配置（YAML）
-│   ├── schemas/                 # 子代理输出校验 JSON Schema
-│   ├── subagents/               # 子代理 prompt 文件
-│   ├── README.md
-│   └── ...
-├── out/                         # 输出文件目录（示例交付物）
-├── scripts/                     # 工具脚本
-│   ├── demo_comps.py            # 可比分析演示脚本
-│   ├── demo_gl_recon.py         # 对账演示脚本
-│   ├── orchestrator.py          # Python 编排引擎
-│   ├── check_manifest.py        # 项目完整性校验脚本
-│   ├── validate_output.py       # 输出校验脚本
-│   └── evaluation/              # 多模型评测工具
-│       ├── run_evaluation.py    # 评测辅助脚本
-│       └── evaluation_template.xlsx  # 评分模板
-├── skills/                      # TRAE 技能目录（主副本）
-│   ├── equity-research/         # 股票研究技能
-│   ├── financial-analysis/      # 核心财务分析技能
-│   ├── fund-admin/              # 基金运营技能
-│   ├── investment-banking/      # 投资银行技能
-│   ├── operations/              # 运营合规技能
-│   ├── orchestrator/            # 编排器技能
-│   ├── private-equity/          # 私募股权技能
-│   └── wealth-management/       # 财富管理技能
-├── .env                         # 环境变量（本地配置，不提交）
-├── .env.example                 # 环境变量模板
-├── README.md                    # 本文件
-└── requirements.txt             # Python 依赖
+用户指令 → Steering Event → Orchestrator 拆解 DAG → 3 个子代理串行执行 → Excel/PPT/MD 交付物
+                                    ↓
+                          Tushare MCP 实时数据
 ```
 
----
+## 核心数据
 
-## 与原 Anthropic 项目的详细对应表
+| 指标 | 数量 | 说明 |
+|------|------|------|
+| AI Agent | 10 | 覆盖投行/研究/资管/合规四大业务域 |
+| 可复用 Skill | 56 | 按业务域分 7 类，支持 Bundle 组合 |
+| MCP Server | 4 | Tushare + 东方财富 + 龙虎榜 + 港股美股 |
+| 实测模型 | 4 | DeepSeek-V4-Pro / GLM-5.2 / Kimi-K2.7-Code / Doubao-Seed-2.1 |
+| Case Study | 10 | 每个 Agent 一篇，含完整编排流程与 MCP 查询参数 |
+| 子代理 Prompt | 30 | 每个 Agent 3 个子代理，Read-only / Write-holder 权限隔离 |
 
-| 原项目组件 | 本项目实现 | 状态 |
-|-----------|-----------|------|
-| `plugins/vertical-plugins/financial-analysis/` | `skills/financial-analysis/`（11个技能） | 已完成 |
-| `plugins/vertical-plugins/equity-research/` | `skills/equity-research/`（9个技能） | 已完成 |
-| `plugins/vertical-plugins/investment-banking/` | `skills/investment-banking/`（9个技能） | 已完成 |
-| `plugins/vertical-plugins/fund-admin/` | `skills/fund-admin/`（7个技能） | 已完成 |
-| `plugins/agent-plugins/` | `agents/`（10个自定义智能体） | 已完成 |
-| `.mcp.json` 国外数据源 | `mcp-servers/tushare/` 国内数据源 | 已实现 |
-| `commands/*.md` 斜杠命令 | 各 Skill 内定义的命令别名 | 已完成 |
-| `managed-agent-cookbooks/` | `orchestrator/` 编排层 | 已实现 |
-| `schemas/output-schema/` | `orchestrator/schemas/` JSON Schema | 已完成 |
-| `templates/excel/` | `skills/*/SKILL.md` 内嵌模板规范 | 已完成 |
-| `templates/pptx/` | `skills/pptx-author/` + `pitch-deck/` | 已完成 |
+## 10 个 Agent 一览
 
----
+| Agent | 业务域 | 做什么 | 示例产出 |
+|-------|--------|--------|---------|
+| **pitch-agent** | 投行核心 | 投行推介材料：研究 + 建模 + PPT 一体化 | AI 芯片产业链 PitchBook.pptx |
+| **model-builder** | 投行核心 | DCF/LBO/三表模型构建与审计 | 海光信息 DCF 模型.xlsx（内在价值 65.47 元） |
+| **earnings-reviewer** | 研究分析 | 季度财报点评，更新覆盖模型 | 贵州茅台 2026Q1 财报点评.xlsx |
+| **market-researcher** | 研究分析 | 行业深度研究与可比公司分析 | 白酒行业深度研究报告.xlsx |
+| **valuation-reviewer** | 资管运营 | PortCo 季度估值复核，NAV 更新 | 宁德时代估值复核报告.md |
+| **meeting-prep-agent** | 研究分析 | 客户会议简报与 Q&A 准备 | AI 芯片会议 brief.pptx + TOP10 提问 |
+| **month-end-closer** | 资管运营 | 基金月末关账全流程 | 应计明细表 + 关账 Checklist |
+| **gl-reconciler** | 资管运营 | 总账对账与差异分析 | 100 笔交易 5 笔差异分析 |
+| **statement-auditor** | 合规审计 | 报表审计与 NAV 核对 | NAV 核对报告（发现 10,000 元差异） |
+| **kyc-screener** | 合规审计 | 客户准入 KYC/AML 筛查 | 风险评分 3.10，条件通过 |
 
-## 快速开始指南
+> Agent 之间通过 Handoff 机制串联，构成从客户准入到投后管理的完整服务链。
 
-### 1. 安装 Python 依赖
+## 4 模型实测结果
+
+在 TRAE 平台上用相同 3 道题做盲测（6 维度 × 5 分 = 满分 30），所有数据来自 Tushare Pro 实时接口：
+
+| 模型 | Task A 财报 | Task B 可比 | Task C DCF | 均分 | 用时 |
+|------|-----------|-----------|-----------|------|------|
+| **DeepSeek-V4-Pro** | 27 | 27 | 27 | **27.00** | 14m56s |
+| GLM-5.2 | 26 | 26 | 26 | 26.00 | 18m07s |
+| Kimi-K2.7-Code | 25 | 25 | 26 | 25.33 | 21m40s |
+| Doubao-Seed-2.1-Pro | 23 | 20 | 20 | 21.00 | 29m35s |
+
+6 维度：数据准确性 / 分析深度 / 结论可执行性 / 工程化产出 / 响应速度 / 自我诚实度
+
+## 快速开始
+
+### 1. 安装依赖
 
 ```bash
+git clone https://github.com/gavin3129/trae-financial-services.git
+cd trae-financial-services
 pip install -r requirements.txt
 ```
 
 ### 2. 配置 Tushare Token
 
-**步骤一：获取 Token**
-- 前往 [Tushare Pro](https://tushare.pro/) 注册账号
-- 在"个人主页"获取 API Token
-
-**步骤二：配置环境变量**
-
-推荐方式 — 在项目根目录创建 `.env` 文件：
+前往 [Tushare Pro](https://tushare.pro/) 注册并获取 API Token，然后：
 
 ```bash
-# 复制模板
 cp .env.example .env
-
-# 编辑 .env 文件，填入你的 Token
-TUSHARE_TOKEN=your_actual_token_here
+# 编辑 .env，填入：
+# TUSHARE_TOKEN=your_token_here
 ```
 
-或使用系统环境变量：
+### 3. 在 TRAE 中配置 MCP Server
 
-```powershell
-# Windows PowerShell（当前会话）
-$env:TUSHARE_TOKEN="your_token"
+在 TRAE IDE 设置中添加 MCP Server：
 
-# Windows PowerShell（永久生效）
-[Environment]::SetEnvironmentVariable("TUSHARE_TOKEN", "your_token", "User")
+```json
+{
+  "name": "tushare",
+  "type": "stdio",
+  "command": "python",
+  "args": ["你的路径/mcp-servers/tushare/server.py"]
+}
 ```
 
-```bash
-# macOS / Linux
-export TUSHARE_TOKEN=your_token
+### 4. 导入 Skill 和 Agent
+
+将 `skills/` 目录和 `agents/` 目录导入 TRAE，即可在对话中触发 Agent。
+
+> 详细配置步骤见 [用户手册](docs/USER_GUIDE.md)
+
+## 技术栈
+
+| 层 | 技术 | 说明 |
+|----|------|------|
+| 运行平台 | TRAE IDE / TRAE Work | AI Agent 的运行时与编排引擎 |
+| 大模型 | DeepSeek-V4-Pro（推荐） | 4 模型实测冠军，数据准确性满分 |
+| 数据源 | Tushare Pro MCP Server | A 股行情/财务/宏观数据，实时接入 |
+| 编排引擎 | Python（orchestrator.py） | DAG 构造、拓扑排序、并行执行、Handoff |
+| Excel 生成 | openpyxl | 标准化颜色编码 + 公式驱动 |
+| PPT 生成 | python-pptx | 投行级 Pitch Book |
+| 校验层 | JSON Schema | 30 个子代理输出格式校验 |
+| 可视化 | ECharts | HTML 评测报告 + 公众号文章 |
+
+## 项目结构
+
+```
+trae-financial-services/
+├── agents/              # 10 个 Agent 定义（.md）
+├── skills/              # 56 个 Skill（7 个业务域子目录）
+├── orchestrator/        # 编排层
+│   ├── configs/         # 10 个 Agent 编排配置（YAML）
+│   ├── subagents/       # 30 个子代理 prompt
+│   └── schemas/         # 30 个输出校验 JSON Schema
+├── mcp-servers/         # 4 个 MCP Server
+│   ├── tushare/         # A 股金融数据
+│   ├── eastmoney-news/  # 财经新闻
+│   ├── flow-data/       # 龙虎榜/北向资金
+│   └── global-markets/  # 港股/美股
+├── scripts/             # 编排引擎 + 校验脚本 + 评测工具
+├── docs/                # 项目文档
+│   ├── ARCHITECTURE.md
+│   ├── EVALUATION_WHITEPAPER_v2.md
+│   ├── SKILL_REUSE_DESIGN.md
+│   ├── case-studies/    # 10 篇 Agent Case Study
+│   └── USER_GUIDE.md
+└── out/                 # 示例输出（Excel/PPT/MD）
 ```
 
-### 3. 启动 MCP Server
+## 关键文档
 
-```bash
-# 启动 Tushare MCP Server（stdio 模式）
-python mcp-servers/tushare/server.py
-```
+| 文档 | 说明 |
+|------|------|
+| [系统架构文档](docs/ARCHITECTURE.md) | 7 层架构设计、数据流图、安全模型、Skill 复用架构 |
+| [评测白皮书 v2](docs/EVALUATION_WHITEPAPER_v2.md) | 4 模型 × 3 任务实测，9 章完整记录 |
+| [Skill 复用机制设计](docs/SKILL_REUSE_DESIGN.md) | manifest.yaml + Registry + Bundle + 兼容性矩阵 |
+| [用户手册](docs/USER_GUIDE.md) | 环境配置、3 个快速上手示例、FAQ |
+| [10 篇 Case Study](docs/case-studies/) | 每个 Agent 的完整编排流程与关键决策记录 |
+| [变更日志](CHANGELOG.md) | v0.1 → v0.2 → v0.3 全部变更记录 |
 
-### 4. 在 TRAE 中添加 MCP Server
+## 版本历史
 
-**TRAE IDE**：
-1. 打开 **设置**（Ctrl+,）
-2. 找到 **MCP Server** 选项
-3. 点击 **添加 MCP Server**
-4. 填写配置：
-   - 名称：`tushare`
-   - 类型：`stdio`
-   - 命令：`python "你的完整路径\trae-financial-services\mcp-servers\tushare\server.py"`
-5. 点击 **保存**
+| 版本 | 日期 | 核心更新 |
+|------|------|---------|
+| **v0.3.0** | 2026-07-01 | 4 模型实测 + 10 篇 Case Study + Skill 复用机制 + 公众号文章 |
+| v0.2.0 | 2026-06-30 | 56 Skill 补全 + 10 Agent 跑通 + 4 MCP Server + 评测框架 |
+| v0.1.0 | 2026-06-20 | 项目初始化 + 核心框架搭建 |
 
-**TRAE Work**：
-1. 打开 **设置**
-2. 找到 **MCP** 选项
-3. 点击 **添加 MCP Server**
-4. 同样配置为 `stdio` 类型，指向 `server.py`
+## 免责声明
 
-### 5. 导入 Skill
+本项目中所有智能体输出的内容均为草稿，不构成投资、法律、税务或会计建议。所有输出均需经合格专业人员审核后方可使用。金融数据来源于 Tushare Pro，仅供参考。
 
-1. 打开 TRAE IDE → 设置 → 技能与命令
-2. 导入 `skills/` 或 `.trae/skills/` 目录下各子目录中的 `SKILL.md` 文件
-3. 建议一次性导入整个 `skills/` 目录
+## License
 
-### 6. 验证运行
-
-在 TRAE 中创建新对话，发送：
-
-> 请搜索一下贵州茅台的股票代码
-
-如 MCP 工作正常，智能体会返回搜索结果。
-
----
-
-## 完整的 Skill 清单（56个）
-
-### financial-analysis（核心财务分析，13个）
-
-| 技能 | 命令 | 说明 | 状态 |
-|------|------|------|------|
-| comps-analysis | `/comps` | 可比公司分析 | 已完成 |
-| dcf-model | `/dcf` | DCF 估值模型 | 已完成 |
-| lbo-model | `/lbo` | 杠杆收购模型 | 已完成 |
-| 3-statement-model | `/3-statement` | 三张表财务模型 | 已完成 |
-| audit-xls | `/audit-xls` | Excel 模型审计 | 已完成 |
-| xlsx-author | — | 生成 `.xlsx` 文件 | 已完成 |
-| pptx-author | — | 生成 `.pptx` 文件 | 已完成 |
-| competitive-analysis | `/competitive` | 竞争格局分析 | 已完成 |
-| clean-data-xls | `/clean-xls` | Excel 数据清洗 | 已完成 |
-| deck-refresh | `/refresh-deck` | 演示文稿更新 | 已完成 |
-| ib-check-deck | `/qc-deck` | 投行材料质量检查 | 已完成 |
-| skill-creator | — | Skill 自动生成工具 | 已完成 |
-| ppt-template-creator | — | PPT 模板创建器 | 已完成 |
-
-### equity-research（股票研究，9个）
-
-| 技能 | 命令 | 说明 | 状态 |
-|------|------|------|------|
-| earnings-analysis | `/earnings` | 业绩点评 | 已完成 |
-| sector-overview | `/sector` | 行业综述 | 已完成 |
-| morning-note | `/morning` | 晨会纪要 | 已完成 |
-| idea-generation | `/screen` | 股票筛选 | 已完成 |
-| initiating-coverage | `/initiate` | 首次覆盖报告 | 已完成 |
-| model-update | `/update-model` | 模型更新 | 已完成 |
-| earnings-preview | `/preview` | 业绩前瞻 | 已完成 |
-| catalyst-calendar | `/catalyst` | 催化剂日历 | 已完成 |
-| thesis-tracker | `/track` | 投资论点跟踪 | 已完成 |
-
-### investment-banking（投资银行，9个）
-
-| 技能 | 命令 | 说明 | 状态 |
-|------|------|------|------|
-| pitch-deck | `/pitch` | Pitch Book 生成 | 已完成 |
-| cim-builder | `/cim` | 保密信息备忘录 | 已完成 |
-| teaser | `/teaser` | 项目 teaser 文档 | 已完成 |
-| buyer-list | `/buyers` | 买家名单构建 | 已完成 |
-| merger-model | `/merger` | 并购模型 | 已完成 |
-| datapack-builder | `/datapack` | 数据包构建 | 已完成 |
-| process-letter | `/process-letter` | 流程信函 | 已完成 |
-| strip-profile | `/strip` | 公司简介 strip | 已完成 |
-| deal-tracker | `/deal-track` | 交易跟踪 | 已完成 |
-
-### fund-admin（基金运营，7个）
-
-| 技能 | 命令 | 说明 | 状态 |
-|------|------|------|------|
-| gl-recon | `/gl-recon` | 总账对账 | 已完成 |
-| month-end-close | `/month-end` | 月末关账 | 已完成 |
-| nav-tieout | `/nav` | NAV 核对 | 已完成 |
-| roll-forward | `/rollforward` | 余额滚动 | 已完成 |
-| variance-commentary | `/variance` | 差异分析 | 已完成 |
-| accrual-schedule | `/accrual` | 应计计算表 | 已完成 |
-| break-trace | `/break-trace` | 差异追踪 | 已完成 |
-
-### private-equity（私募股权，10个）
-
-| 技能 | 命令 | 说明 | 状态 |
-|------|------|------|------|
-| ic-memo | `/ic-memo` | IC 投资备忘录 | 已完成 |
-| returns-analysis | `/returns` | IRR/MOIC/TVPI 收益分析 | 已完成 |
-| portfolio-monitoring | `/portfolio` | 投资组合监控 | 已完成 |
-| deal-screening | `/screen-deals` | 交易筛选漏斗 | 已完成 |
-| deal-sourcing | `/sourcing` | 项目搜寻与评级 | 已完成 |
-| dd-checklist | `/dd-checklist` | 尽职调查清单 | 已完成 |
-| dd-meeting-prep | `/dd-prep` | 尽调会议准备 | 已完成 |
-| unit-economics | `/unit-econ` | 单位经济模型 | 已完成 |
-| value-creation-plan | `/vcp` | 价值创造规划 | 已完成 |
-| ai-readiness | `/ai-ready` | AI 适配评估 | 已完成 |
-
-### wealth-management（财富管理，6个）
-
-| 技能 | 命令 | 说明 | 状态 |
-|------|------|------|------|
-| client-report | `/client-report` | 客户持仓报告 | 已完成 |
-| client-review | `/client-review` | 客户回顾分析 | 已完成 |
-| financial-plan | `/financial-plan` | 财务规划 | 已完成 |
-| investment-proposal | `/proposal` | 投资建议书 | 已完成 |
-| portfolio-rebalance | `/rebalance` | 组合再平衡 | 已完成 |
-| tax-loss-harvesting | `/tax-harvest` | 税损收割 | 已完成 |
-
-### operations（运营合规，2个）
-
-| 技能 | 命令 | 说明 | 状态 |
-|------|------|------|------|
-| kyc-doc-parse | `/kyc-parse` | KYC 文档解析 | 已完成 |
-| kyc-rules | `/kyc-rules` | KYC 规则引擎 | 已完成 |
-
-### orchestrator（编排层，1个）
-
-| 技能 | 命令 | 说明 | 状态 |
-|------|------|------|------|
-| orchestrator | — | 子智能体编排与任务调度 | 已完成 |
-
----
-
-## 完整的 Agent 清单（10个）
-
-| 智能体 | 触发关键词 | 子代理构成 | 核心技能 | 状态 |
-|--------|-----------|-----------|---------|------|
-| **pitch-agent** | pitch book、推介材料、路演 | researcher · modeler · deck-writer | sector-overview, comps-analysis, lbo-model, dcf-model, 3-statement-model, pitch-deck, ib-check-deck | 已实现 |
-| **model-builder** | 建模型、DCF、LBO、三表 | data-puller · builder · auditor | dcf-model, lbo-model, 3-statement-model, audit-xls, xlsx-author | 已实现 |
-| **earnings-reviewer** | 财报、业绩、季报更新 | transcript-reader · model-updater · note-writer | earnings-analysis, model-update, morning-note, earnings-preview | 已实现 |
-| **gl-reconciler** | 对账、reconcile、差异 | reader · critic · resolver | gl-recon, break-trace, audit-xls, xlsx-author | 已实现 |
-| **market-researcher** | 行业研究、primer、深度报告 | sector-reader · comps-spreader · note-writer | sector-overview, competitive-analysis, comps-analysis, pptx-author | 已实现 |
-| **month-end-closer** | 关账、月末、月结 | ledger-reader · rollforward · poster | accrual-schedule, roll-forward, variance-commentary, audit-xls | 已实现 |
-| **statement-auditor** | 账单审计、NAV核对、statement | statement-reader · reconciler · flagger | nav-tieout, audit-xls, xlsx-author | 已实现 |
-| **valuation-reviewer** | 估值复核、portco、LP报告 | package-reader · valuation-runner · publisher | dcf-model, comps-analysis, xlsx-author | 已实现 |
-| **meeting-prep-agent** | 会前准备、briefing、客户会议 | profiler · news-reader · pack-writer | sector-overview, morning-note, pptx-author | 已实现 |
-| **kyc-screener** | KYC、开户、AML、合规筛查 | doc-reader · rules-engine · escalator | xlsx-author | 已实现 |
-
----
-
-## MCP 数据源说明
-
-| 数据源 | 覆盖范围 | 状态 |
-|--------|---------|------|
-| **Tushare** | A股行情、财务数据（三表）、财务指标、宏观数据、股票搜索 | 已实现 |
-| **东方财富新闻** | A股个股新闻、行业新闻、财经头条 | 已实现 |
-| **龙虎榜/北向资金** | 龙虎榜详情、北向资金持仓/流向、大宗交易 | 已实现 |
-| **港股/美股** | 港股实时行情、美股实时行情、全球主要股指 | 已实现 |
-| **Wind** | 机构级全量金融数据（债券、基金、衍生品、宏观） | 预留接口 |
-
-### Tushare MCP 提供的能力
-
-- `search_stock` — 按名称或关键词搜索股票代码
-- `stock_basic` — 获取股票基本信息
-- `daily_quote` — 获取日线行情数据
-- `income_statement` — 获取利润表
-- `balance_sheet` — 获取资产负债表
-- `cash_flow` — 获取现金流量表
-- `financial_indicators` — 获取财务指标（ROE、毛利率、净利率、PE、PB 等）
-
-### 东方财富新闻 MCP 提供的能力
-
-- `get_stock_news` — 获取指定股票最近 N 天新闻
-- `get_industry_news` — 按关键词获取行业新闻
-- `get_top_news` — 获取财经头条
-
-### 龙虎榜与北向资金 MCP 提供的能力
-
-- `get_longhubang` — 获取龙虎榜数据
-- `get_north_money` — 获取北向资金持仓/流向
-- `get_big_deals` — 获取大宗交易数据
-
-### 港股/美股 MCP 提供的能力
-
-- `get_hk_quote` — 港股实时行情（支持 00700/0700 等格式自动转换）
-- `get_us_quote` — 美股实时行情
-- `get_global_index` — 全球主要股指（标普500、纳指、恒生、日经等）
-
----
-
-## 模型配置建议
-
-> v0.3.0 基于实测数据更新推荐。4 模型 × 3 任务盲测结果：DeepSeek-V4-Pro 27/30（冠军）、GLM-5.2 26/30、Kimi-K2.7-Code 25.33/30、Doubao-Seed-2.1-Pro 21/30。
-
-| 场景 | 推荐模型 | 实测得分 | 理由 |
-|------|---------|---------|------|
-| **主力模型（通用）** | DeepSeek-V4-Pro | 27/30 | 三项任务均分最高，数据准确性满分，无短板 |
-| **快速响应场景** | GLM-5.2 | 26/30 | Task A 仅 1m50s，速度最快，准确度也高 |
-| **DCF 建模场景** | Kimi-K2.7-Code | 25.33/30 | Task C（DCF）得分 26/30，建模能力突出 |
-| **轻量任务** | GLM-5.2 / Kimi-K2.7-Code | — | 响应速度可接受，成本更低 |
-| **复杂推理/估值分析** | DeepSeek-V4-Pro | 27/30 | 分析深度 4.67/5，结论可执行性 4.33/5 |
-
-### TRAE 中的配置方式
-
-1. 打开 TRAE 设置 → 模型配置
-2. 设置"默认模型"为 DeepSeek-V3 或 Qwen-Max
-3. 为特定 Agent 指定专用模型（在 `agents/*.md` 头部声明）
-
----
-
-## 开发规范
-
-1. **技能编辑原则**：所有技能在 `skills/<vertical>/` 中编辑，保持单一可信来源；`.trae/skills/` 为同步副本
-2. **MCP 开发**：遵循 [MCP 协议规范](https://modelcontextprotocol.io/introduction)，使用 `mcp` Python SDK
-3. **文件生成**：Excel/PPT 生成统一通过 Python 脚本实现，确保输出可复现
-4. **安全优先**：所有金融分析输出标注为"草稿-待人工审核"
-5. **Schema 校验**：子代理输出必须经过 `orchestrator/schemas/` 下的 JSON Schema 校验
-6. **版本控制**：Skill 和 Agent 的变更需同步更新对应的 `.md` 和 `.yaml` 文件
-
----
-
-## 项目里程碑
-
-| 阶段 | 内容 | 状态 |
-|------|------|------|
-| **阶段 1：项目初始化** | 创建项目骨架、目录结构、基础配置 | 已完成 |
-| **阶段 2：Skill 迁移（financial-analysis）** | 完成 11 个核心财务分析 Skill | 已完成 |
-| **阶段 3：Skill 迁移（equity-research）** | 完成 9 个股票研究 Skill | 已完成 |
-| **阶段 4：Skill 迁移（investment-banking）** | 完成 9 个投资银行 Skill | 已完成 |
-| **阶段 5：Skill 迁移（fund-admin）** | 完成 7 个基金运营 Skill | 已完成 |
-| **阶段 6：MCP Server 开发** | 实现 Tushare MCP Server（Python stdio） | 已完成 |
-| **阶段 7：Agent 定义** | 完成 10 个自定义智能体的系统提示词 | 已完成 |
-| **阶段 8：编排层构建** | 实现 orchestrator 配置、子代理、Schema、Python 引擎 | 已完成 |
-| **阶段 9：演示与验证** | 完成 demo_comps.py、demo_gl_recon.py 及示例输出 | 已完成 |
-| **阶段 10：文档完善** | 完成 README、用户手册、架构文档 | 已完成 |
-
-### v0.2.0 里程碑（2026-06-30）
-
-| 阶段 | 内容 | 状态 |
-|------|------|------|
-| **Phase 1：Skill 补全** | 补齐 20 个缺失 Skill（PE 10 + WM 6 + 元工具 2 + 运营 2） | 已完成 |
-| **Phase 2：编排补全 + 实战** | 10 个 steering-examples + 校验脚本 + 5 个高频 Agent 端到端验证 | 已完成 |
-| **Phase 3：MCP 扩展** | 新增 eastmoney-news、flow-data、global-markets 3 个 MCP | 已完成 |
-| **Phase 4：剩余 Agent 实战** | 完成剩余 5 个长尾 Agent 端到端验证 | 已完成 |
-| **Phase 5：多模型评测** | 建立 6 维度评测框架，发布评测白皮书 v1 | 已完成 |
-| **Phase 6：v0.2 发布** | 更新 CHANGELOG、README、ARCHITECTURE，完成版本发布 | 已完成 |
-
-**v0.2.0 核心指标**：
-- 56 个 Skill（100% 覆盖原 Anthropic 项目）
-- 10 个 Agent（全部通过端到端验证）
-- 4 个 MCP Server（Tushare + 东方财富 + 龙虎榜 + 港股美股）
-- 30 个子代理 prompt + 30 个 JSON Schema
-- 10 个 Agent 实战交付物（Excel/PPT/Markdown）
-
-### v0.3.0 里程碑（2026-07-01）
-
-| 阶段 | 内容 | 状态 |
-|------|------|------|
-| **Stage A.2** | 4 模型（DeepSeek-V4-Pro / GLM-5.2 / Kimi-K2.7-Code / Doubao-Seed-2.1）× 3 任务实测 | 已完成 |
-| **Stage A.3** | 评测白皮书 v2（9 章，12 条详细记录，5 条关键发现） | 已完成 |
-| **Stage C.1** | Case Study 7 章标准化模板设计 | 已完成 |
-| **Stage C.2** | 10 篇 Agent Case Study 撰写（含 Mermaid DAG + MCP 查询表 + 关键决策） | 已完成 |
-| **Stage D.1** | Skill 复用机制设计文档（manifest.yaml + Registry + Bundle + 兼容性矩阵） | 已完成 |
-| **Stage E.1** | 公众号文章（HTML，含 ECharts 可视化） | 已完成 |
-| **Stage F.1** | GitHub v0.3 Release 准备 | 已完成 |
-
-**v0.3.0 核心指标**：
-- 4 模型实测，DeepSeek-V4-Pro 以 27/30 获得冠军
-- 10 篇 Case Study，覆盖全部 Agent
-- 1 份 Skill 复用机制设计文档（4 个核心机制）
-- 1 份 HTML 公众号文章（2 个 ECharts 图表）
-- 1 份评测白皮书 v2 + 1 份 HTML 可视化评测报告
-
----
-
-## 许可证
-
-Apache License 2.0
+[Apache License 2.0](LICENSE)
